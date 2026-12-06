@@ -1,0 +1,24 @@
+<h1>SkillSwap — Available Skills</h1>
+
+<nav>
+  <%= link_to "Browse Skills", skills_path %> |
+  <%= link_to "Offer a Skill", new_skill_path %> |
+  <%= link_to "Sessions", sessions_path %> |
+  <%= link_to "Request a Session", new_session_path %>
+</nav>
+
+<hr>
+
+<% if @skills.any? %>
+  <ul>
+    <% @skills.each do |skill| %>
+      <li>
+        <strong><%= skill.title %></strong> (<%= skill.category %>)
+        — Offered by: <%= skill.user&.name || "Center Member" %>
+        <p><%= skill.description %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No skills listed yet.</p>
+<% end %>

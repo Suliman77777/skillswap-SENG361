@@ -1,0 +1,44 @@
+<h1>SkillSwap — Learning Sessions</h1>
+
+<nav>
+  <%= link_to "Browse Skills", skills_path %> |
+  <%= link_to "Offer a Skill", new_skill_path %> |
+  <%= link_to "Request a Session", new_session_path %>
+</nav>
+
+<hr>
+
+<% if @sessions.any? %>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Requester</th>
+        <th>Scheduled At</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @sessions.each do |session| %>
+        <tr>
+          <td><%= session.skill&.title %></td>
+          <td><%= session.requester&.name %></td>
+          <td><%= session.scheduled_at %></td>
+          <td><%= session.status %></td>
+          <td>
+            <% if session.status == "pending" %>
+              <%= button_to "Approve", approve_session_path(session), method: :patch %>
+            <% elsif session.status == "approved" %>
+              <%= button_to "Complete", complete_session_path(session), method: :patch %>
+            <% else %>
+              Completed
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No sessions scheduled yet.</p>
+<% end %>

@@ -1,0 +1,33 @@
+<h1>Offer a New Skill</h1>
+
+<nav>
+  <%= link_to "Back to Skills", skills_path %> |
+  <%= link_to "Sessions", sessions_path %>
+</nav>
+
+<hr>
+
+<%= form_with model: @skill do |f| %>
+  <div>
+    <%= f.label :title, "Skill Title" %><br>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :category, "Category" %><br>
+    <%= f.text_field :category, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Description" %><br>
+    <%= f.text_area :description, rows: 3 %>
+  </div>
+
+  <div>
+    <%= f.label :user_id, "Member" %><br>
+    <%= f.collection_select :user_id, @users || [], :id, :name, prompt: "Select member" %>
+  </div>
+
+  <br>
+  <%= f.submit "Publish Skill" %>
+<% end %>

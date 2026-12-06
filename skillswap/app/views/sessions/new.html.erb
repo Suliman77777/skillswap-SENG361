@@ -1,0 +1,28 @@
+<h1>Request a Skill Session</h1>
+
+<nav>
+  <%= link_to "Back to Sessions", sessions_path %> |
+  <%= link_to "Browse Skills", skills_path %>
+</nav>
+
+<hr>
+
+<%= form_with model: @session do |f| %>
+  <div>
+    <%= f.label :skill_id, "Skill" %><br>
+    <%= f.collection_select :skill_id, @skills || [], :id, :title, prompt: "Select skill" %>
+  </div>
+
+  <div>
+    <%= f.label :requester_id, "Requester" %><br>
+    <%= f.collection_select :requester_id, @users || [], :id, :name, prompt: "Select requester" %>
+  </div>
+
+  <div>
+    <%= f.label :scheduled_at, "Preferred Date & Time" %><br>
+    <%= f.datetime_local_field :scheduled_at, required: true %>
+  </div>
+
+  <br>
+  <%= f.submit "Submit Session Request" %>
+<% end %>
